@@ -43,7 +43,33 @@ namespace DelegatesAssignment
             ProductSearch.SearchProducts(catalog, p => p.Category == "Clothing" && p.Price < 100).ForEach(printWithStock);
             #endregion
 
-           
+            #region Question(3)
+            // Task 03: Custom Report Generator
+
+            // Scenario 1: Short Report -> Name - $Price   (Action<Product>)
+            Console.WriteLine("\n--- Short Report ---");
+            ReportGenerator.PrintReport(catalog, p => Console.WriteLine($"{p.Name} - ${p.Price}"));
+
+            // Scenario 2: Detailed Report -> [Category] Name | Price: $X | Stock: Y   (Action<Product>)
+            Console.WriteLine("\n--- Detailed Report ---");
+            ReportGenerator.PrintReport(catalog, p =>
+                Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}"));
+
+            // Scenario 3: Summary List -> Name ($Price)   (Func<Product, string>)
+            Console.WriteLine("\n--- Summary List ---");
+            ReportGenerator.TransformProducts(catalog, p => $"{p.Name} (${p.Price})")
+                           .ForEach(line => Console.WriteLine(line));
+
+            // Scenario 4: Price Labels -> Name: Label   (Func<Product, string>)
+            Console.WriteLine("\n--- Price Labels ---");
+            ReportGenerator.TransformProducts(catalog, p => $"{p.Name}: {(p.Price > 100 ? "Expensive!" : "Affordable")}")
+                           .ForEach(line => Console.WriteLine(line));
+
+            // Scenario 5: Low-Stock Alert, Stock < 20   (Predicate<Product>)
+            Console.WriteLine("\n--- Low-Stock Alert ---");
+            ReportGenerator.FilterProducts(catalog, p => p.Stock < 20)
+                           .ForEach(p => Console.WriteLine($"[LOW STOCK] {p.Name}: only {p.Stock} left!"));
+            #endregion
         }
     }
 }
